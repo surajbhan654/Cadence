@@ -1,0 +1,16 @@
+# HTTPS front door for docker-compose.oracle.yml.
+# SITE_DOMAIN comes from .env.prod, e.g. 140-238-1-2.sslip.io
+{$SITE_DOMAIN} {
+	encode gzip
+
+	# API + the voice agent WebSocket (/api/voice/ws) - Caddy passes
+	# WebSocket upgrades through and keeps them open on its own.
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# the React app
+	handle {
+		reverse_proxy frontend:3000
+	}
+}

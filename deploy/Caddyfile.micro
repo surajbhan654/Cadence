@@ -1,0 +1,18 @@
+# HTTPS front door for docker-compose.micro.yml.
+# SITE_DOMAIN comes from .env.prod, e.g. 130-210-28-134.sslip.io
+{$SITE_DOMAIN} {
+	encode gzip
+
+	# API + the voice agent WebSocket (/api/voice/ws)
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# the pre-built React app; unknown paths fall back to index.html
+	# so page refreshes on client-side routes still work
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

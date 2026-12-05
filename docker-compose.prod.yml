@@ -1,0 +1,77 @@
+# ============================================================
+# Production compose.
+# Run with:  docker compose --env-file .env.prod -f docker-compose.prod.yml up --build -d
+#
+# All secrets/config come ONLY from .env.prod (see .env.prod.example for the
+# full list of required keys). Nothing is hardcoded here on purpose - do not
+# add plaintext secrets to this file.
+#
+# Host ports below are set in .env.prod (POSTGRES_PORT / BACKEND_PORT /
+# FRONTEND_PORT / ADMINER_PORT) and are FIXED, not auto-detected - nginx runs
+# in front of this stack (on the public domain) with these exact ports
+# hardcoded in its proxy_pass config (frontend 3005, backend 8001, ...), so
+# a service silently moving to a different port would break nginx's routing
+# instead of fixing anything. If a port is ever already taken on the host,
+# stop whatever's using it, or pick a new fixed port here AND update nginx's
+# config to match - never auto-switch.
+# ============================================================
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: shiftdb
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    ports:
+      # Fixed port - nginx proxies /api on the public domain to this port.
+      - "${BACKEND_PORT:-8001}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+    restart: unless-stopped
+    ports:
+      # Fixed port - nginx proxies the public domain to this port.
+      - "${FRONTEND_PORT:-3005}:3000"
+    depends_on:
+      - backend
+
+  # --- Adminer: temporary DB admin UI, http://VM_IP:${ADMINER_PORT} -------
+  # Remove this service (and the ADMINER_PORT line in .env.prod) once you're
+  # done inspecting the database - it has no login of its own beyond the
+  # Postgres password, so it shouldn't stay exposed to the internet long-term.
+  adminer:
+    image: adminer:latest
+    # always fetch the newest Adminer on deploy (a cached "latest" can be old)
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

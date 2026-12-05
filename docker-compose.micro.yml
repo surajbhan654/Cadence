@@ -1,0 +1,58 @@
+# ============================================================
+# Small-VM deploy (e.g. Oracle Always Free VM.Standard.E2.1.Micro, 1 GB RAM)
+# with free HTTPS.
+#
+#   docker compose -f docker-compose.micro.yml --env-file .env.prod up -d --build
+#
+# Same as docker-compose.oracle.yml, except there is no frontend container:
+# the React app is built beforehand (on a PC, with VITE_API_URL pointing at
+# https://<SITE_DOMAIN>/api) and the finished files are placed in ./frontend-dist.
+# Caddy serves them directly, so the 1 GB VM never runs the heavy npm build.
+# ============================================================
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: shiftdb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile.micro:/etc/caddy/Caddyfile:ro
+      - ./frontend-dist:/srv:ro    # the pre-built React app
+      - caddy_data:/data           # certificates - kept across restarts
+      - caddy_config:/config
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
