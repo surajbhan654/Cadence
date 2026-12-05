@@ -1,0 +1,139 @@
+/* ===========================================================================
+   Dark mode - html[data-theme='dark'] (set before the page draws; see
+   index.html and hooks/useTheme). Mostly the same design tokens with dark
+   values, plus the few places that use a fixed colour instead of a token.
+   --------------------------------------------------------------------------- */
+html[data-theme='dark'] {
+  color-scheme: dark; /* native inputs, date pickers, scrollbars */
+
+  --color-bg:            #0b1120;
+  --color-surface:       #111827;
+  --color-surface-alt:   #0f172a;
+  --color-surface-hover: #1b2435;
+  --color-border:        #243045;
+  --color-border-strong: #334155;
+  --color-divider:       #1d2738;
+
+  --color-text:          #e5e9f0;
+  --color-text-muted:    #a8b3c4;
+  --color-text-subtle:   #7f8ba0;
+
+  /* light tints become soft glows; "-700" (text on tints) becomes light */
+  --color-primary-50:  rgba(99, 102, 241, 0.14);
+  --color-primary-100: rgba(99, 102, 241, 0.22);
+  --color-primary-200: rgba(129, 140, 248, 0.38);
+  --color-primary-300: #6f7cf0;
+  --color-primary-700: #a5b4fc;
+  --color-primary-800: #c7d2fe;
+
+  --color-success-50:  rgba(16, 185, 129, 0.14);
+  --color-success-700: #34d399;
+  --color-warning-50:  rgba(245, 158, 11, 0.14);
+  --color-warning-700: #fbbf24;
+  --color-danger-50:   rgba(239, 68, 68, 0.14);
+  --color-danger-600:  #f87171;
+  --color-danger-700:  #fca5a5;
+  --color-info-50:     rgba(59, 130, 246, 0.14);
+  --color-info-700:    #93c5fd;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 44px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Buttons and fills that use the primary scale as a background keep a
+   solid indigo (the token above is tuned for text). */
+html[data-theme='dark'] .btn-primary:hover,
+html[data-theme='dark'] .colpick-done:hover { background: #4f46e5; }
+html[data-theme='dark'] .sidebar-brand .logo-mark { background: linear-gradient(135deg, #6366f1, #4338ca); }
+
+/* Top bar, skeletons, scrollbars */
+html[data-theme='dark'] .topbar { background: rgba(17, 24, 39, 0.85); }
+html[data-theme='dark'] .skeleton { background: linear-gradient(90deg, #1b2435 25%, #243045 37%, #1b2435 63%); background-size: 400% 100%; }
+html[data-theme='dark'] ::-webkit-scrollbar-thumb { background: #334155; }
+html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover { background: #475569; }
+html[data-theme='dark'] .input::placeholder,
+html[data-theme='dark'] .textarea::placeholder { color: #64748b; }
+
+/* Badges / alerts / pills had light fixed borders */
+html[data-theme='dark'] .badge.success, html[data-theme='dark'] .alert.success { border-color: rgba(16, 185, 129, 0.35); }
+html[data-theme='dark'] .badge.warning, html[data-theme='dark'] .alert.warning,
+html[data-theme='dark'] .ts-pill.skill { border-color: rgba(245, 158, 11, 0.35); }
+html[data-theme='dark'] .badge.danger, html[data-theme='dark'] .alert.danger { border-color: rgba(239, 68, 68, 0.35); }
+html[data-theme='dark'] .badge.info, html[data-theme='dark'] .alert.info { border-color: rgba(59, 130, 246, 0.35); }
+
+/* Skill / badge chips on user cards, QA feedback quote */
+html[data-theme='dark'] .user-skill-chip { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+html[data-theme='dark'] .user-skill-chip.more { background: var(--color-surface-hover); border-color: var(--color-border); color: var(--color-text-muted); }
+html[data-theme='dark'] .user-status.on { color: #34d399; }
+html[data-theme='dark'] .user-status.pending { color: #fbbf24; }
+
+/* Recorder / QA view badge in the top bar */
+html[data-theme='dark'] .recorder-view-badge { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+html[data-theme='dark'] .recorder-view-badge button { background: #111827; color: #6ee7b7; box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35); }
+html[data-theme='dark'] .recorder-view-badge.view-qa { background: var(--color-primary-50); border-color: var(--color-primary-200); color: #c7d2fe; }
+html[data-theme='dark'] .recorder-view-badge.view-qa button { color: #c7d2fe; box-shadow: 0 0 0 1px var(--color-primary-200); }
+
+/* Taxonomy matrix "supported" cells */
+html[data-theme='dark'] .tx-cell.on { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.10); }
+html[data-theme='dark'] .tx-legend i.on { border-color: rgba(16, 185, 129, 0.35); }
+
+/* Login card sits on the page background */
+html[data-theme='dark'] .login-popup-shell::before {
+  background:
+    radial-gradient(42rem 32rem at 12% 18%, rgba(99, 102, 241, 0.30), transparent 60%),
+    radial-gradient(38rem 30rem at 88% 85%, rgba(139, 92, 246, 0.24), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(135deg, #0b1120 0%, #121833 50%, #1a1840 100%);
+}
+html[data-theme='dark'] .login-corner-brand { color: #e5e9f0; }
+html[data-theme='dark'] .login-corner-brand:hover { background: rgba(255, 255, 255, 0.06); }
+html[data-theme='dark'] .login-home { color: #a8b1c4; }
+html[data-theme='dark'] .login-home:hover { color: #c7d2fe; }
+
+/* Theme switch button in the top bar */
+.theme-toggle {
+  display: inline-grid; place-items: center; flex: 0 0 auto;
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted);
+  cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.theme-toggle:hover { color: var(--color-text); border-color: var(--color-primary-300); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-primary-400); outline-offset: 2px; }
+
+/* Links: the light-mode indigo is too dark on a dark background */
+html[data-theme='dark'] a:not(.btn):not(.sidebar-link):not(.account-menu-item):not(.lp a):not(.login-corner-brand):not(.login-home),
+html[data-theme='dark'] .btn-link,
+html[data-theme='dark'] .link-btn { color: #a5b4fc; }
+html[data-theme='dark'] .btn-link:hover,
+html[data-theme='dark'] .link-btn:hover { color: #c7d2fe; }
+
+/* Rich backdrop + see-through menu, dark version */
+html[data-theme='dark'] .app-shell {
+  background:
+    radial-gradient(60rem 42rem at 0% 0%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(52rem 40rem at 100% 100%, rgba(139, 92, 246, 0.06), transparent 62%),
+    linear-gradient(135deg, #0b1020 0%, #0b1120 50%, #0f1127 100%);
+  background-attachment: fixed;
+}
+html[data-theme='dark'] .sidebar { background: #0f1525; border-right-color: rgba(148, 163, 184, 0.10); }
+html[data-theme='dark'] .nav-toggle.on-dark { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.10); color: #b0bbcb; }
+html[data-theme='dark'] .nav-toggle.on-dark:hover { background: rgba(99, 102, 241, 0.18); border-color: rgba(129, 140, 248, 0.45); color: #fff; box-shadow: none; }
+html[data-theme='dark'] .sidebar-section-label { color: #6b778c; }
+html[data-theme='dark'] .sidebar-link { color: #b0bbcb; }
+html[data-theme='dark'] .sidebar-link:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+html[data-theme='dark'] .sidebar-link.active {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.12)); color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.35);
+}
+html[data-theme='dark'] .switch-group-head { color: #b0bbcb; }
+html[data-theme='dark'] .switch-group-head:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+html[data-theme='dark'] .sidebar-view-switch { border-color: rgba(129, 140, 248, 0.28); background: rgba(99, 102, 241, 0.08); color: #c7d2fe; }
+html[data-theme='dark'] .sidebar-view-switch:hover { background: rgba(99, 102, 241, 0.18); color: #fff; }
+html[data-theme='dark'] .sidebar-view-switch.on { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.10); color: #a7f3d0; }
+html[data-theme='dark'] .sidebar-footer { border-top-color: rgba(148, 163, 184, 0.12); }
+html[data-theme='dark'] .topbar { background: rgba(13, 19, 40, 0.6); border-bottom-color: rgba(148, 163, 184, 0.10); }
+@media (max-width: 1099px) {
+  html[data-theme='dark'] .app-shell > .sidebar { background: #0f172a; }
+}
