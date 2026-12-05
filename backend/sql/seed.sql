@@ -73,7 +73,7 @@ WHERE NOT EXISTS (SELECT 1 FROM shifts WHERE name = 'night');
 -- A generic system account, not a personal one - self-referential
 -- created_by/updated_by (1,1) so the audit trail correctly shows it was
 -- created by "the system" rather than crediting any individual.
--- Password is set below (bcrypt hash of systemuser@123). Can sign in
+-- Password is set below (bcrypt hash of a default password). Can sign in
 -- immediately; must_change_password is FALSE since this password was
 -- deliberately chosen, not auto-generated - change it after first login
 -- if you'd rather it not stay as the default.

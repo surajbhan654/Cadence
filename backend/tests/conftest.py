@@ -62,8 +62,10 @@ async def client():
         yield c
 
 
-# Demo accounts from sql/seed.sql + sql/dev_seed.sql; password is always
-# "<email local part>@123".
+# Demo accounts from sql/seed.sql + sql/dev_seed.sql. Their password is
+# "<email local part>" + DEMO_PASSWORD_SUFFIX (set this environment variable
+# to run the login tests; it is not stored in the repository).
+DEMO_PASSWORD_SUFFIX = os.environ.get("DEMO_PASSWORD_SUFFIX", "")
 ACCOUNTS = {
     "super_admin": "systemuser@gmail.com",
     "admin": "admin1@gmail.com",
@@ -75,10 +77,12 @@ ACCOUNTS = {
 @pytest.fixture
 def login(client):
     async def _login(role: str) -> dict:
+        if not DEMO_PASSWORD_SUFFIX:
+            pytest.skip("set DEMO_PASSWORD_SUFFIX to run login tests")
         email = ACCOUNTS[role]
         r = await client.post(
             "/api/auth/login",
-            json={"email": email, "password": f"{email.split('@')[0]}@123"},
+            json={"email": email, "password": email.split("@")[0] + DEMO_PASSWORD_SUFFIX},
         )
         assert r.status_code == 200, r.text
         return {"Authorization": f"Bearer {r.json()['access_token']}"}

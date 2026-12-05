@@ -63,7 +63,7 @@ docker compose -f docker-compose.oracle.yml --env-file .env.prod up -d --build
 docker compose -f docker-compose.oracle.yml logs -f backend   # wait for "SQL migrations applied", then Ctrl+C
 ```
 Open the printed `https://...sslip.io` link (the first visit can take ~30 s
-while the certificate is issued). Log in with `admin1@gmail.com` / `admin1@123`.
+while the certificate is issued). Log in with one of the demo accounts.
 
 ## Update after a code change
 Upload a new bundle and extract it over `~/orbit` again (or `git pull`), then:

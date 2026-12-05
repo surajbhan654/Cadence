@@ -16,9 +16,8 @@
 --     into 10 copies so replication/assignment flows have real data to
 --     click through without manually creating it every time.
 --
--- Every account's password is "<email-local-part>@123" (e.g.
--- admin1@gmail.com -> admin1@123), matching the bootstrap
--- systemuser convention in seed.sql.
+-- Demo account passwords are set by the hashes below and are not
+-- documented in this repository.
 --
 -- Idempotent: ON CONFLICT DO NOTHING everywhere, safe to re-run on every
 -- container start without duplicating or overwriting rows.

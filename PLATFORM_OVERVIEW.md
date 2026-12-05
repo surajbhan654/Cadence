@@ -46,14 +46,7 @@ auditable end to end.
 
 ## Demo Login Credentials
 
-Every account uses the same password pattern: the part of the email
-before `@`, followed by `@123`.
+Demo login details are shared privately with the hackathon judges (they are not published in this repository).
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin1@gmail.com` | `admin1@123` |
-| QA | `qa1@gmail.com` | `qa1@123` |
-| Recorder | `recorder1@gmail.com` | `recorder1@123` |
-
-> These are demo credentials seeded automatically for evaluation — change
+> Demo accounts are seeded automatically for evaluation — change
 > them (or disable the demo accounts) before real production use.

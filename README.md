@@ -14,11 +14,7 @@ Vite on the frontend, everything containerized with Docker Compose.
 
 Open it in Chrome or Edge and allow the microphone to talk to the voice agent.
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin1@gmail.com` | `admin1@123` |
-| QA | `qa1@gmail.com` | `qa1@123` |
-| Recorder | `recorder1@gmail.com` | `recorder1@123` |
+Demo login details are shared privately with the hackathon judges (they are not published in this repository).
 
 
 ## How to Run
