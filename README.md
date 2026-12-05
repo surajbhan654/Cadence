@@ -8,6 +8,18 @@ for a client-facing overview of the platform, roles, and demo logins.
 Stack: FastAPI + SQLAlchemy (async) + PostgreSQL on the backend, React +
 Vite on the frontend, everything containerized with Docker Compose.
 
+## Live Demo
+
+**https://130-210-28-134.sslip.io** (hosted on Oracle Cloud, HTTPS)
+
+Open it in Chrome or Edge and allow the microphone to talk to the voice agent.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin1@gmail.com` | `admin1@123` |
+| QA | `qa1@gmail.com` | `qa1@123` |
+| Recorder | `recorder1@gmail.com` | `recorder1@123` |
+
 
 ## How to Run
 
