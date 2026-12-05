@@ -1,0 +1,227 @@
+/* Cadence voice assistant - floating orb button + panel.
+   Theme tokens for surfaces/text (light + dark), one brand gradient on top. */
+
+.va-fab, .va-panel {
+  --va-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #d946ef 100%);
+  --va-glow: 0 18px 40px -14px rgba(124, 58, 237, .65);
+  --va-live: #10b981;
+}
+
+/* ---------------------------------------------------------- floating button */
+.va-fab {
+  position: fixed; right: 24px; bottom: 20px; z-index: 60;
+  width: 54px; height: 54px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff;
+  background: var(--va-grad); box-shadow: var(--va-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+}
+.va-fab:hover { transform: translateY(-2px) scale(1.04); }
+.va-fab:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+.va-fab svg { position: relative; z-index: 1; }
+.va-fab-ring {
+  position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+  border: 2px solid transparent; opacity: 0; transition: opacity .3s ease;
+}
+.va-fab.is-live .va-fab-ring { opacity: 1; border-color: var(--va-live); }
+.va-fab.is-speaking .va-fab-ring { animation: va-ring 1.4s ease-out infinite; border-color: #c084fc; }
+@keyframes va-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+
+/* -------------------------------------------------------------------- panel */
+.va-panel {
+  position: fixed; right: 24px; bottom: 86px; z-index: 61;
+  width: min(352px, calc(100vw - 32px)); height: min(470px, calc(100vh - var(--topbar-h, 56px) - 100px));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border); border-radius: 20px;
+  box-shadow: 0 30px 60px -20px rgba(15, 23, 42, .45), 0 0 0 1px rgba(139, 92, 246, .08);
+  animation: va-in .28s cubic-bezier(.2, .8, .2, 1);
+  transform-origin: bottom right;
+}
+@keyframes va-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+
+/* header */
+.va-head {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px 12px 14px; color: #fff;
+  background: var(--va-grad);
+}
+.va-head::after { /* soft sheen */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, .22), transparent 55%);
+}
+.va-head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.va-head-text strong { font-size: 15px; letter-spacing: .01em; }
+.va-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; opacity: .9; margin-top: 2px; }
+.va-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
+.va-dot.is-listening { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .25); }
+.va-dot.is-speaking { background: #f0abfc; box-shadow: 0 0 0 3px rgba(240, 171, 252, .3); }
+.va-dot.is-connecting { background: #fde68a; animation: va-blink 1s infinite; }
+.va-dot.is-muted { background: #fca5a5; }
+.va-latency {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, .18); backdrop-filter: blur(6px);
+}
+.va-icon-btn {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 0; cursor: pointer; background: transparent; color: inherit;
+  transition: background .2s ease, transform .15s ease;
+}
+.va-icon-btn:disabled { opacity: .5; cursor: default; }
+.va-x { position: relative; z-index: 1; color: #fff; }
+.va-x:hover { background: rgba(255, 255, 255, .18); }
+
+/* the orb (agent avatar) */
+.va-orb {
+  position: relative; z-index: 1; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 10%, rgba(255, 255, 255, 0) 38%),
+    conic-gradient(from 0deg, #a5b4fc, #f0abfc, #67e8f9, #a5b4fc);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .35), 0 6px 18px -4px rgba(0, 0, 0, .35);
+  transition: transform 90ms linear;
+  animation: va-spin 8s linear infinite;
+}
+.va-orb.is-speaking { animation-duration: 2.2s; box-shadow: 0 0 0 2px rgba(255, 255, 255, .5), 0 0 22px 2px rgba(240, 171, 252, .7); }
+.va-orb.is-offline { filter: grayscale(.5) brightness(.95); }
+.va-orb.is-hero { width: 64px; height: 64px; margin-bottom: 4px; box-shadow: 0 14px 34px -10px rgba(139, 92, 246, .7); }
+@keyframes va-spin { to { rotate: 360deg; } }
+
+/* conversation */
+.va-log {
+  flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(139, 92, 246, .06), transparent 60%),
+    var(--color-surface);
+  scrollbar-width: thin;
+}
+.va-empty { margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 4px 6px; }
+.va-empty h3 { margin: 6px 0 0; font-size: 15px; font-weight: 700; }
+.va-empty p { margin: 0 0 8px; font-size: 12.5px; color: var(--color-text-subtle); line-height: 1.5; }
+.va-chips { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.va-chip {
+  text-align: left; padding: 8px 11px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 12.5px;
+  color: var(--color-text); background: var(--color-surface-alt); border: 1px solid var(--color-border);
+  transition: border-color .2s ease, transform .15s ease, background .2s ease;
+}
+.va-chip::before { content: "“"; color: #8b5cf6; font-weight: 700; margin-right: 3px; }
+.va-chip:hover { border-color: #a78bfa; background: var(--color-surface-hover); transform: translateX(2px); }
+
+.va-line {
+  max-width: 86%; padding: 8px 12px; border-radius: 16px;
+  font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+  animation: va-pop .2s ease-out;
+}
+@keyframes va-pop { from { opacity: 0; transform: translateY(4px); } }
+.va-you { align-self: flex-end; color: #fff; background: var(--va-grad); border-bottom-right-radius: 5px;
+  box-shadow: 0 6px 16px -8px rgba(124, 58, 237, .6); }
+.va-agent { align-self: flex-start; background: var(--color-surface-alt); border: 1px solid var(--color-border);
+  border-bottom-left-radius: 5px; }
+.va-system { align-self: center; font-size: 11px; color: var(--color-text-subtle); padding: 2px 10px;
+  border-radius: 999px; background: var(--color-surface-alt); }
+
+/* what the agent did */
+.va-steps { list-style: none; margin: 2px 0; padding: 6px; display: grid; gap: 2px;
+  border-radius: 12px; background: var(--color-surface-alt); border: 1px solid var(--color-border); }
+.va-step { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 4px 6px; font-size: 12px; color: var(--color-text-muted); }
+.va-step-icon {
+  width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto;
+  font-size: 10px; font-weight: 800; color: #fff; background: var(--color-border-strong);
+}
+.va-step.is-running .va-step-icon { background: transparent; border: 2px solid #8b5cf6; border-right-color: transparent; animation: va-turn .7s linear infinite; }
+.va-step.is-pending .va-step-icon { background: #f59e0b; }
+.va-step.is-done .va-step-icon { background: var(--va-live); }
+.va-step.is-error .va-step-icon { background: #ef4444; }
+.va-step-name { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 6px; }
+.va-step-tag { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; color: #b45309; background: rgba(245, 158, 11, .15); }
+.va-step em { font-style: normal; font-size: 11px; color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
+.va-step-err { flex-basis: 100%; color: #ef4444; padding-left: 24px; font-size: 11.5px; }
+@keyframes va-turn { to { transform: rotate(360deg); } }
+@keyframes va-blink { 50% { opacity: .35; } }
+
+/* items in the scrolling chat keep their natural height (a flex column would
+   otherwise squeeze a card down to a sliver once the chat is full) */
+.va-log > * { flex-shrink: 0; }
+
+/* confirm card - pinned between the chat and the input, never scrolled away */
+.va-confirm {
+  position: relative; flex: 0 0 auto; margin: 0 10px 8px; padding: 11px 12px 9px 15px; border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(254, 243, 199, .55), rgba(254, 243, 199, .2)),
+    var(--color-surface);
+  border: 1px solid rgba(245, 158, 11, .55);
+  box-shadow: 0 -6px 22px -12px rgba(245, 158, 11, .55), 0 10px 22px -16px rgba(0, 0, 0, .25);
+  animation: va-rise .24s cubic-bezier(.2, .8, .2, 1);
+}
+html[data-theme='dark'] .va-confirm {
+  background: linear-gradient(180deg, rgba(245, 158, 11, .12), rgba(245, 158, 11, .05)), var(--color-surface);
+}
+@keyframes va-rise { from { opacity: 0; transform: translateY(8px); } }
+.va-confirm::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(#f59e0b, #f97316); }
+.va-confirm-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; color: #d97706; }
+html[data-theme='dark'] .va-confirm-title { color: #fbbf24; }
+/* long read-backs (e.g. a delete list) scroll inside the card instead of pushing the buttons away */
+.va-confirm p { margin: 5px 0 9px; font-size: 13px; line-height: 1.45; color: var(--color-text);
+  max-height: 84px; overflow-y: auto; }
+.va-confirm small { display: block; margin-top: 6px; font-size: 11px; color: var(--color-text-subtle); text-align: center; }
+.va-confirm-btns { display: flex; gap: 8px; }
+.va-btn { flex: 1; height: 36px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform .15s ease, filter .2s ease, background .2s ease; }
+.va-btn svg { width: 15px; height: 15px; }
+.va-btn:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+.va-btn:active { transform: scale(.98); }
+.va-btn-primary { border: 0; color: #fff; background: var(--va-grad); box-shadow: 0 8px 18px -10px rgba(124, 58, 237, .8); }
+.va-btn-primary:hover { filter: brightness(1.08); }
+.va-btn-ghost { border: 1px solid var(--color-border); background: transparent; color: var(--color-text); }
+.va-btn-ghost:hover { background: var(--color-surface-hover); }
+
+.va-error { margin: 0 12px 8px; padding: 8px 10px; border-radius: 10px; font-size: 12px;
+  background: rgba(239, 68, 68, .1); color: #ef4444; border: 1px solid rgba(239, 68, 68, .25); }
+
+/* footer */
+.va-foot { padding: 10px 12px 12px; display: grid; gap: 8px; border-top: 1px solid var(--color-border); background: var(--color-surface); }
+.va-text {
+  display: flex; align-items: center; gap: 4px; padding: 3px 3px 3px 12px; border-radius: 999px;
+  background: var(--color-surface-alt); border: 1px solid var(--color-border); transition: border-color .2s ease, box-shadow .2s ease;
+}
+.va-text:focus-within { border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(139, 92, 246, .15); }
+.va-text input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; padding: 6px 0; }
+.va-text input:disabled { cursor: not-allowed; }
+.va-send { width: 30px; height: 30px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  color: #fff; background: var(--va-grad); transition: opacity .2s ease, transform .15s ease; }
+.va-send:disabled { opacity: .35; cursor: default; }
+.va-send:not(:disabled):hover { transform: scale(1.06); }
+
+.va-start {
+  height: 40px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #fff;
+  background: var(--va-grad); box-shadow: var(--va-glow), inset 0 1px 0 rgba(255, 255, 255, .3);
+  transition: transform .15s ease, filter .2s ease;
+}
+.va-start:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+.va-live { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px 0 14px; border-radius: 999px;
+  background: var(--color-surface-alt); border: 1px solid var(--color-border); }
+.va-wave { display: flex; align-items: center; gap: 3px; height: 24px; }
+.va-wave span { width: 3px; min-height: 4px; border-radius: 3px; background: var(--va-live); transition: height 90ms linear; }
+.va-wave.is-agent span { background: #c084fc; animation: va-bars .9s ease-in-out infinite; }
+.va-wave.is-agent span:nth-child(2n) { animation-delay: -.3s; }
+.va-wave.is-agent span:nth-child(3n) { animation-delay: -.6s; }
+@keyframes va-bars { 50% { transform: scaleY(.45); } }
+.va-live-label { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.va-mute { color: var(--color-text-muted); }
+.va-mute:hover { background: var(--color-surface-hover); }
+.va-mute.is-muted { color: #ef4444; background: rgba(239, 68, 68, .1); }
+.va-end { color: #fff; background: #ef4444; }
+.va-end:hover { background: #dc2626; transform: scale(1.05); }
+
+@media (max-width: 640px) {
+  .va-fab { right: 16px; bottom: 16px; }
+  .va-panel { right: 16px; bottom: 80px; height: min(440px, calc(100vh - var(--topbar-h, 56px) - 96px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .va-fab, .va-panel, .va-orb, .va-line, .va-confirm, .va-wave span, .va-fab-ring,
+  .va-step.is-running .va-step-icon { animation: none !important; transition: none !important; }
+}
