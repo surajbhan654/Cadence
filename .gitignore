@@ -1,0 +1,47 @@
+# ============================================================
+# Files git should never track
+# ============================================================
+
+# --- Secrets / environment ----------------------------------
+# Real values live only on each machine; the example file is committed.
+.env
+.env.*
+!.env.prod.example
+
+# --- Python (backend) ---------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Node / Vite (frontend) ---------------------------------
+node_modules/
+dist/
+
+# --- Data files ---------------------------------------------
+# Sample / test sheets for the "Import from sheet" feature. The app makes its
+# own template (GET /tasks/import/template.xlsx|csv), so none are committed.
+*.csv
+*.xlsx
+*.xls
+
+# --- Docker / database --------------------------------------
+postgres_data/
+# database backups taken by scripts/deploy.sh (on the VM)
+backups/
+
+# --- Deploy script (scripts/deploy.sh), local to the VM ----
+logs/
+*.log
+.deploy-test-*/
+scripts/deploy.conf
+
+# --- Editors / OS -------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# pre-built frontend for docker-compose.micro.yml
+frontend-dist/
+*.tar.gz
+*.pem
